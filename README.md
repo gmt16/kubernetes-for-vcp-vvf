@@ -2,7 +2,7 @@
 
 This course was generated using the Codex skills published in the [Learning Studio repository](https://github.com/gmt16/Learning-Studio).
 
-[**Study online**](https://gmt16.github.io/kubernetes-for-vcp-vvf/) · [**Download ZIP**](https://github.com/gmt16/kubernetes-for-vcp-vvf/archive/refs/heads/main.zip) · [**Anki flashcards**](./Anki%20Flashcards/)
+[**Study online**](https://gmt16.github.io/kubernetes-for-vcp-vvf/) · [**Watch on YouTube**](https://www.youtube.com/@LearningStudioHQ) · [**Download ZIP**](https://github.com/gmt16/kubernetes-for-vcp-vvf/archive/refs/heads/main.zip) · [**Anki flashcards**](./Anki%20Flashcards/)
 
 Follow a web application from its first container to a two-replica deployment on VMware vSphere Foundation 9.0. Along the way, you'll trace what happens when a Pod fails, decide who can deploy workloads, and verify a request for a vSphere Kubernetes Service (VKS) cluster.
 
