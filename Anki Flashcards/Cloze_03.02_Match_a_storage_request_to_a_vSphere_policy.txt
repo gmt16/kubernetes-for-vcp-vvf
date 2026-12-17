@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:03.02_Match_a_storage_request_to_a_vSphere_policy
+A vSphere storage policy states requirements. A compatible {{c1::datastore}} is a storage location that satisfies them.
+In a Kubernetes PVC, the {{c1::storageClassName}} field identifies the specific storage offering requested.
+A Pod volume named files points to the uploads PVC. The container’s volumeMounts entry must use the local name {{c1::files}} to mount that volume.
+A Kubernetes StorageClass has {{c1::cluster-wide}} scope, while an application PVC belongs to one namespace.
+When a StorageClass uses {{c1::Immediate}} binding, provisioning can begin as soon as the PVC is created.

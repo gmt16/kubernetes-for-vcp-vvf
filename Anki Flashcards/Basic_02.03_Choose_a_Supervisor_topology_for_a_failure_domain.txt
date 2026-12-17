@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.03_Choose_a_Supervisor_topology_for_a_failure_domain
+Two vSphere zones use different rooms but draw power from the same feed. What does this imply for an outage of that feed?	Both rooms belong to the same failure domain for that event. Count the members lost in both rooms.
+A training lab has one eligible vSphere cluster and accepts a full-room outage. Which Supervisor layout fits?	A single management zone backed by that vSphere cluster.
+A three-member Supervisor must keep recording changes after any one room fails. How should its management VMs be placed?	Place one member in each of three management zones backed by vSphere clusters in independent rooms. The surviving pair must retain connectivity and disk access.
+Three Supervisor members occupy different hosts in a single management zone. How do the effects of losing one host and losing its entire vSphere cluster differ?	One host loss leaves two members that can agree if connected. Losing the whole vSphere cluster removes all three.
+After an outage, two of three Supervisor members have power but cannot communicate with each other or the third. Can they record a new request?	No. Isolated members cannot agree on a change, even when two VMs are powered on.
+The only available VKS control plane VMs are healthy, but two of three Supervisor members are down. Why can’t the VKS VMs help commit a Supervisor change?	They belong to the workload cluster’s control plane and have no votes in the Supervisor’s etcd group.
+A single management zone fails while a web Pod in a separate workload zone remains healthy. How could the site keep serving while the team cannot request a new cluster?	The Pod can answer through its surviving worker, data and client path. Recording a new cluster request requires the Supervisor in the failed zone.
+A Supervisor accepts a change after a room outage. Which traffic path would you test before reporting the web app available?	Send a client request to the application’s load balancer address and verify it reaches a surviving worker and healthy web Pod.
+Two web replicas run on different VKS workers. What further placement evidence do you need to assess room-loss tolerance?	Map each worker VM to its physical room. Two different workers can share the same room and disappear together.
+A surviving worker has spare disk space, but the required application volume was accessible only in the failed room. What blocks recovery with the original data?	The worker needs supported access to the existing data. Empty space alone cannot supply the lost zone’s contents.
+What storage check applies to the VMs themselves when evaluating a three-zone Supervisor design?	Verify that compatible storage meets the VM disk policy in each intended zone and that surviving control plane and worker VMs retain access to their disks.
+Two surviving eligible hosts each have three free memory units. Why can’t they run one replacement worker VM requiring four units?	A VM must fit on a single eligible host. Neither host has four free units.
+Why repeat a capacity calculation for every possible single-room loss?	Each outage removes a different set of machines. A replacement that fits after one room fails may have no eligible host after another fails.
+An outage leaves one full web worker and no room for a replacement worker VM. Each replica needs its own worker. What can the team still deliver?	The surviving replica can serve clients if its data and network path work. Restoring the second replica requires more eligible capacity.
+Web workers must occupy separate rooms. A fails, B holds the surviving worker and has 4 GiB free, and C has 3 GiB free. Where must capacity increase for a 4 GiB replacement?	C needs 1 GiB more free on one eligible host. Placing the replacement in B would put both workers in the same room.

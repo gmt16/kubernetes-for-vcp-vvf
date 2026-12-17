@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:03.02_Match_a_storage_request_to_a_vSphere_policy
+During Supervisor activation, which storage decision places the infrastructure control plane VMs?	The vSphere administrator selects a compatible control plane storage policy. The hosts that run the VMs must be able to access the storage.
+Where does a VKS cluster author select storage for worker boot disks?	In the node root storage class setting of the cluster request on the Supervisor.
+A VKS worker boots from storage governed by Team Standard. How can an application use a separate disk under the same policy?	Request a volume with a PVC that names the corresponding available StorageClass, then mount that claim in the Pod.
+Gold and Silver are assigned to a vSphere Namespace. Only silver appears in the VKS cluster and has 9 GiB left. Which class can dynamically provision a new 8 GiB claim if storage is healthy and compatible?	Use silver. It is visible and the request fits its allowance. The Gold assignment alone cannot supply a missing class.
+A developer needs a volume for a Pod in the site namespace of a VKS workload cluster. Where should the developer submit the PVC?	To the workload cluster’s API in the site namespace, where the Pod can reference it.
+How does a VKS application claim reach storage governed by the team’s vSphere Namespace?	The VKS storage driver requests a corresponding claim in the team’s vSphere Namespace on the Supervisor. vSphere provisions storage compatible with the class’s policy.
+A claim in a VKS cluster shows a class name, but its event says the class was not found. What should you compare first?	Compare the requested name with the workload cluster’s class list. If the policy is assigned, check whether the cluster restricts the available classes.
+The Supervisor reports insufficient policy allowance for a 7 GiB request. The team has 5 GiB left and the datastore has 90 GiB free. What explains the refusal?	The request exceeds the team’s remaining allowance by 2 GiB. Physical free space cannot satisfy that policy limit.
+A PVC is unbound and its event says it is waiting for a first consumer. What supplies the missing placement information?	A schedulable Pod in the claim’s namespace that references it. Kubernetes can then consider the Pod’s node and zone constraints.
+What does a Bound PVC establish, and what further check confirms that an application can use it?	The claim is paired with a PV. Verify the container mounts the claim and can write and read a file through the mount.
+Two VKS application replicas on different workers must write simultaneously to one volume. Why is ReadWriteOnce insufficient for this design?	It permits read-write mounting by one node at a time. The design needs storage and an access mode that support writers on multiple nodes.
+A replacement Pod mounts the original PVC at /uploads. Which file returns, an upload saved under /uploads or a preview saved only in the old container’s writable layer?	The upload is on the surviving volume. The preview was stored with the removed container.
+A writer saves /uploads/2026/may.pdf. Its replacement mounts the same full volume at /archive instead of /uploads. Where is the file now?	At /archive/2026/may.pdf. The directory and file inside the volume keep their relative path.
+A replacement Pod in test mounts test/bills. The original used shop/bills. Why can yesterday’s invoices be absent even when both claims use the same StorageClass?	The Pod resolves its claim in its own namespace. These are separate claims, so compare their bound volumes to locate the original data.
+When an independently created application PVC is deleted after its Pod stops, what determines the fate of its backing storage?	The PV’s reclaim policy. Retain preserves the released storage for administrator recovery. Delete removes it on supporting storage systems.

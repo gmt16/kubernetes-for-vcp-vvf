@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:04.02_Interpret_a_request_for_a_VKS_workload_cluster
+In VVF 9.0, VKS is healthy on the East Supervisor. Where does a team submit its first request for a workload cluster?	Submit a Cluster object to the East Supervisor API in the team's vSphere Namespace.
+A user can sign in to the Supervisor but cannot create a Cluster object in web-team. Which assignment should the administrator inspect?	Check the user's effective permission on the web-team vSphere Namespace. Can Edit permits cluster lifecycle operations in this example.
+A VKS Cluster object belongs to web-team, but its classNamespace names vmware-system-vks-public. Who owns the request and what does the second namespace supply?	The request belongs to web-team. The second namespace supplies the shared ClusterClass referenced by the request.
+A VKS request uses builtin-generic-v3.4.0 and topology.version v1.33.1+vmware.1-fips. Which software will the workload cluster run?	The workload cluster requests Kubernetes v1.33.1+vmware.1-fips. The 3.4.0 in the class name identifies the blueprint.
+A topology requests three control plane machines and two workers. Before the first application request, how many node VMs and web Pods does this topology request?	Five node VMs and zero web Pods. A separate application Deployment sets the web Pod count.
+A worker pool overrides the cluster-wide vmClass. Which machines use the override?	Machines in that worker pool use it. The control plane and other pools continue to inherit the global setting unless they have their own overrides.
+Five VKS nodes each request 8 GiB of memory. The namespace has 32 GiB of its hard memory limit left, and the hosts have ample memory. Can the full request fit?	No. The nodes alone require 40 GiB, which exceeds the remaining namespace allowance.
+All nodes in a VKS topology inherit storageClass team-gold. What is this storage used for during provisioning?	It supplies policy-backed storage for the node root disks. A later request for application data storage is separate.
+A release appears in the content library, but the Supervisor cannot resolve a compatible node image. What should the administrator compare?	Compare the requested Kubernetes release and operating system with the node images the Supervisor recognizes and can use. A listed library item alone is insufficient.
+A worker requests a VM class that exists in vCenter but is missing from its team's vSphere Namespace. What can restore worker provisioning?	Assign the approved class to that namespace or select a suitable class already assigned there.
+A VKS worker's VM class is assigned and its node image resolves. A placement event reports insufficient processor capacity for a reservation. What should be checked next?	Check the available capacity backing the vSphere Namespace against the VM class reservation.
+A VKS Cluster object appears immediately after submission, but no node VM is visible yet. What does the object's presence establish?	The Supervisor has stored the requested state. Controllers still have to reconcile the machine requirements and provision the VMs.
+The Supervisor shows three of three control plane machines available and one of two workers available. Where should you look to explain the shortfall?	Read the outstanding worker's machine details and events in the team's vSphere Namespace. The counts locate the gap but do not identify its cause.
+A developer selects namespace storefront while still connected to the Supervisor. What must change to deploy the web app inside retail?	Select a context pointing to the retail workload cluster and target storefront there with an authorized identity.
+Two workers are healthy and the web Deployment has been submitted. What confirms the requested two application replicas are available?	Read the web Deployment status in its application namespace on the workload cluster. Its available count should reach two.

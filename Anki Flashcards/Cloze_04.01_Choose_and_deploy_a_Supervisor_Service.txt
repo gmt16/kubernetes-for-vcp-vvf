@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:04.01_Choose_and_deploy_a_Supervisor_Service
+Registering a Supervisor Service version in vCenter requires the {{c1::SupervisorServices.Manage}} privilege.
+For installation on a named Supervisor, the operator needs {{c1::SupervisorServices.Install}} on that target.
+Before a registered version can be installed, both the service and its version must be {{c1::activated}}.
+On a Supervisor's service record, the installed release is reported by the {{c1::current version}} field.
+A Kubernetes Service gives clients a stable network destination. A {{c1::Supervisor Service}} supplies a capability at the vSphere management layer.

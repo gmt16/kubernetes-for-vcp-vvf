@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:01.03_Trace_a_web_request_to_the_right_Pods
+Why should an internal web client use a Service instead of saving the IP of one replica?	The Service keeps a stable address for its lifetime. It can forward new connections to a replacement Pod even when that Pod has a different IP.
+A Service in shop requires app=web and track=live. How does a Ready Pod in test with both labels affect its backend set?	It contributes no backend. The selector matches Pods within shop.
+A Ready Pod in the correct namespace has every label a Service requires and one additional label. How does the additional label affect selection?	The Pod still matches. The selector only requires the listed pairs.
+A customer Service selects app=web. Preview Pods also carry app=web. Both releases have distinct track labels. How can the team keep the preview running and serve customers only from the live release?	Add track=live to the customer Service selector. Every selected Pod must then satisfy both requirements.
+What happens to Pod selection if you change only a Service’s own metadata labels?	Its Pod selection stays the same. The rule for choosing Pods is in the Service specification’s selector.
+A surviving web Pod is Ready. Its matching replacement partner has an address but is still warming up with ready=false. Where can a new Service connection go after normal forwarding rules settle?	Only the surviving Ready Pod can receive the connection. A replacement listed with ready=false in the EndpointSlice can receive new connections once its readiness changes and forwarding updates.
+What can an internal client observe if a ClusterIP Service exists but all its matching Pods are unready?	Cluster DNS still returns the Service address. Once normal forwarding rules reflect the failed readiness checks, a new connection has no eligible backend.
+Two successive connections reach the same Pod. What evidence would show whether a second Pod was also eligible?	Inspect the Service’s EndpointSlices for the second Pod’s address and ready condition. Repeated connections to one Pod alone cannot establish that the other was excluded.
+Where does a replacement Pod get the labels that allow it to rejoin a selector-based Service after the old Pod disappears?	The workload’s Pod template supplies its labels. They must still satisfy the Service selector in that namespace.
+A Linux client Pod in audit needs the web Service in shop. With normal cluster DNS, which short name selects the intended Service?	Use web.shop. A lookup for web alone starts in audit.
+Which Service type fits an application used only by other Pods with permitted network access in the same cluster?	ClusterIP gives those clients an internal address to reach the application.
+An internal request succeeds and a LoadBalancer Service has no assigned external address. What should the team investigate first for an office client?	Check whether a load balancer implementation supports the request and has finished provisioning the external entry point.
+An office-only LoadBalancer Service reports a private address. What test verifies the requested access?	Request the application at the assigned address and Service port from the intended office network. A response there verifies that client’s path.
+A Ready Pod answers directly on 8080. Its Service forwards to 8008. Which setting should be corrected and how should the team verify it?	Change targetPort from 8008 to 8080. After forwarding updates, request the page through the Service address and advertised port to verify the full path.
+A Pod is Running but its readiness probe fails. Why can its server process continue while normal Service traffic goes elsewhere?	The failed check makes the Pod unready. Process execution and eligibility to serve new connections are separate observations.

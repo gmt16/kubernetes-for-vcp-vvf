@@ -1,0 +1,18 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.02_Determine_who_can_act_in_each_namespace
+A VKS cluster request in team-blue is denied. Which access assignment should the vSphere administrator inspect?	Inspect the requesting user or group’s permission on the team-blue vSphere Namespace on the Supervisor.
+A developer can publish in the test cluster's shop namespace. What identifies the scope to inspect for a production publish?	The production workload cluster and its shop namespace. The identical namespace name in test refers to a separate set of objects and grants.
+A workload cluster rejects an expired credential before identifying the developer. What needs to change first?	The developer needs a valid credential accepted by that cluster. Then the server can evaluate the recognized identity’s permissions.
+A user can list Deployments in shop but cannot create one there. Which rule difference could explain both results?	The user’s bound rule allows list on deployments in the apps API group but omits create, and no other grant supplies it.
+A workload cluster Role permits the right action in shop. Why might a developer in the correct cluster still lack permission?	Check the RoleBinding in shop. It must reference the appropriate role and grant it to the developer or a group the server recognizes for that developer.
+A user has only Can View on a vSphere Namespace through vCenter Single Sign-On. What can the user see about VKS clusters?	The user can inspect their Cluster objects in that Supervisor namespace. Reading application objects inside a workload cluster requires a separate grant.
+Why is Can Edit on a vSphere Namespace too broad for someone who only publishes in one application namespace under the documented SSO mapping?	It allows VKS cluster lifecycle changes on the Supervisor and grants cluster-admin inside the VKS clusters in that vSphere Namespace.
+In an existing VKS cluster, an authenticated team needs to create Deployments only in shop. What access fits that task?	Use a Role in shop allowing create on deployments in the apps API group and a RoleBinding there granting it to the team.
+An administrator gets yes from a permission check run as herself. How can she verify a developer’s reported denial?	Have the developer repeat the check with their identity, the failing cluster and namespace, and the exact verb and resource.
+A create request returns Forbidden. Which two message details distinguish missing permission from a full object quota?	A denial naming a user who cannot create the resource points to authorization. An exceeded-quota reason naming a budget points to admission and calls for comparing usage with the ceiling.
+A namespace has one Deployment slot left. A read-only user tries to create a Deployment, then an authorized user tries to create a different one. Who uses the slot if all other checks pass?	The authorized user uses it. The first request fails authorization before its object can be stored or counted.
+A namespace is at its Deployment-count ceiling. How does increasing an existing Deployment from two to three replicas affect that count?	The count stays the same because the existing object is updated. A separate Pod or compute limit can still affect the extra replica.
+Why can a Deployment-count rejection persist after an administrator increases the vSphere Namespace memory allowance?	The memory setting governs infrastructure. The application namespace’s separate object-count ceiling still applies.
+A new Deployment passes authorization but fails quota admission. What will the controllers see for this new Deployment?	The API server never stores it, so there is no new Deployment for the controllers to reconcile.

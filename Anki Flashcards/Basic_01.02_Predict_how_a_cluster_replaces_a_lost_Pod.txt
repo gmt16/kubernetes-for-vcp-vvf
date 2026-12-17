@@ -1,0 +1,18 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:01.02_Predict_how_a_cluster_replaces_a_lost_Pod
+A web Deployment needs a third independent copy of its two-container Pod. What change preserves the design of each copy?	Set spec.replicas to 3 and submit the change. Each Pod still receives both containers from the template.
+A Deployment selects app=web, but the only label on its Pod template is app=site. Why must the author change the manifest?	The template labels must satisfy the Deployment selector so the Pods created from the template match the workload.
+A team submits a Deployment and disconnects. Why can recovery continue after a later Pod deletion?	The cluster retains the accepted desired state. Its controllers can observe the loss and act without the submitting client.
+Two Pods carry app=web. Which field on a Pod identifies the ReplicaSet that directly controls it?	Read metadata.ownerReferences and find the ReplicaSet entry with controller set to true. The shared label alone cannot establish ownership.
+A ReplicaSet wants two Pods. One is ready and one is waiting for a node. Why would it usually have no reason to create a third?	Both Pods count toward its active Pod target. Availability and the number of active Pods measure different things.
+What happens after a standalone Pod is deleted if no controller or other external system requests another copy?	The Pod is gone. There is no surviving replica target that would cause another Pod to be created.
+A replacement Pod has no assigned node and every worker lacks room. Which component is waiting for the constraints to be satisfied?	The scheduler needs a suitable worker before it can record a node assignment.
+A Pod is Pending with a worker assigned and an event reports an image download. Which part of recovery has already succeeded?	Placement has succeeded. The assigned worker is preparing the container.
+A Pod is deleted and its replacement runs on the same worker with the same image. How can the team prove it is a different Pod?	Compare the Pod UIDs. A replacement has a new UID even when its placement and software match.
+A container restarts while its Pod still exists on a healthy worker. Who can perform this recovery?	The worker’s kubelet can restart the container according to its restart policy.
+Why is a Running phase insufficient evidence that a web Pod is ready to serve?	Running describes container execution. Inspect the Pod’s Ready condition to determine whether Kubernetes considers it ready to serve.
+A Deployment requests two replicas and both Pods are ready. One has been ready for an hour and one for 4 seconds. With minReadySeconds set to 10, how many are available once status catches up?	One. The new Pod needs another 6 continuous seconds of readiness to count as available.
+Which two Deployment values would you compare to verify recovery to the requested level of available copies?	Compare spec.replicas with the current status.availableReplicas. For a target of two, recovery to the requested count is confirmed when two are available.
+A Deployment requests two copies. One Pod is ready and available, one is shutting down after deletion, and its replacement has no node. Why can three names appear, and how many copies are available?	The ReplicaSet can request the replacement while the old Pod is shutting down. Only the surviving ready Pod is available.

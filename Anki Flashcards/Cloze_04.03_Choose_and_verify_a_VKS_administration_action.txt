@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:04.03_Choose_and_verify_a_VKS_administration_action
+On a Kubernetes Deployment, {{c1::spec.replicas}} records how many Pod copies the controllers should maintain.
+When administering a VKS workload cluster, the {{c1::Supervisor version}} identifies the hosting management platform, and the VKS service version identifies the software managing workload clusters.
+In a Kubernetes context, the selected cluster and {{c1::credentials}} determine where the client sends its request and which identity it presents.
+In workload-cluster node output, the reported Kubernetes version is the version of the {{c1::kubelet}} on that node.
+During a VKS workload release upgrade, old and new node builds can coexist because VKS {{c1::replaces nodes in stages}}.

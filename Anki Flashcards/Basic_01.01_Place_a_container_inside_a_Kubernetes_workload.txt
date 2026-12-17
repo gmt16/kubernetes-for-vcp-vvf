@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:01.01_Place_a_container_inside_a_Kubernetes_workload
+A registry lists an image for the team’s web server. What does that tell you about the number of servers currently running?	The listing establishes that the package was published. The number of running instances could be zero, one or many.
+What does registry.example/team/web:1.0 identify, from left to right?	The registry is registry.example, the repository is team/web, and the tag is 1.0.
+A manifest names the Pod web-a and its container site. Which object does Kubernetes assign to a worker?	It assigns the Pod web-a. The site container runs on that Pod’s worker.
+Why can two replicas start from a single published container image?	Each start creates a separate container using the same packaged software.
+Place the server process, Pod, Linux guest, worker VM and container in order from outermost to innermost in a VKS workload cluster.	Worker VM → Linux guest → Pod → container → server process.
+Two Linux containers run on the same VKS worker VM. Which kernel handles their processes?	Both use the kernel of that worker VM’s guest operating system.
+A web server and helper must always run together on one worker. How can a team express that placement requirement?	Put the two containers in one Pod. Its containers receive one node assignment.
+How can Kubernetes place two replicas on different workers?	Give each replica its own Pod so each receives a separate placement decision. Separate Pods can still land on the same worker.
+A fresh worker cannot reach the registry and lacks the requested image. With IfNotPresent, which part of startup must wait?	The worker must retrieve the image before it can start the container. Pod assignment can already have succeeded.
+A Pod terminates normally. Nobody modifies its source registry. What can another worker retrieve afterward?	It can still retrieve the published image using the existing reference. Pod termination does not remove the registry entry.
+A developer changes a page only in one container’s writable layer. Why does a replica started from the same image still show the original page?	It starts with the packaged page and has its own writable layer. The private edit never became part of the image.
+How can a team make a revised home page part of the starting files for future replicas?	Build and publish an image containing the revision, then have the new Pods use that image.
+The team publishes a new, separately tagged image. What happens to an already running web server solely because of publication?	It keeps running its existing software. The new image becomes available for subsequent starts.
+A Pod has been assigned to a worker. What further observation confirms that its web server container has started?	The reported state of that container is Running. The node assignment alone establishes only its placement.
+During a registry outage, a new Pod starts on a worker that still has the requested image. Only the former container had an edited home page. With IfNotPresent and no shared storage, which page does the new server serve?	It serves the page packaged in the local image. The edit belonged to the former container’s private writable layer.

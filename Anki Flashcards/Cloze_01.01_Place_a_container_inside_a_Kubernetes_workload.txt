@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:01.01_Place_a_container_inside_a_Kubernetes_workload
+The Kubernetes component that selects a suitable worker for an unassigned Pod is the {{c1::scheduler}}.
+On the selected worker, the {{c1::kubelet}} is the node agent that asks the container runtime to run a Pod’s containers.
+When a node agent requests a container start, the {{c1::container runtime}} launches the application process on that worker.
+With the explicit image pull policy {{c1::IfNotPresent}}, a worker can use the requested image already available locally.
+In the VKS example, adding a second worker VM boots a separate {{c1::guest operating system}} with its own kernel.

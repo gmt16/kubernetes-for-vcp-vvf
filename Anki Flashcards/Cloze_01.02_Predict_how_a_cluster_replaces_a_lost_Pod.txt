@@ -1,0 +1,10 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:01.02_Predict_how_a_cluster_replaces_a_lost_Pod
+The control plane component that accepts requests to create and read Kubernetes objects is the {{c1::API server}}.
+The Kubernetes API server persists cluster records in {{c1::etcd}}.
+The controller that creates or adjusts ReplicaSets for an application is the {{c1::Deployment controller}}.
+When an existing ReplicaSet is short a Pod, the {{c1::ReplicaSet controller}} requests a new Pod from its template.
+The repeated comparison of desired and observed state, followed by action to reduce a difference, is called {{c1::reconciliation}}.
+When a Deployment omits minReadySeconds, the minimum ready interval for availability is {{c1::zero seconds}}.

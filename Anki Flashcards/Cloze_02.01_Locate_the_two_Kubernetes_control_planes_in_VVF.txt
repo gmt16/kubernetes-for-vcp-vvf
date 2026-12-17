@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.01_Locate_the_two_Kubernetes_control_planes_in_VVF
+In VVF, the administrator uses {{c1::vCenter Server}} to manage the ESX host and VM inventory.
+A Kubernetes context ties a target cluster to {{c1::credentials}} and can supply a default namespace.
+In a workload cluster, the Deployment controller creates a {{c1::ReplicaSet}}, whose controller creates the Pod objects.
+For an unassigned Pod, the workload cluster’s {{c1::scheduler}} selects a suitable node.
+After a Pod is assigned, the {{c1::kubelet}} on its worker uses the container runtime to start its containers.

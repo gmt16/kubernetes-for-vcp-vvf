@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.02_Determine_who_can_act_in_each_namespace
+A Kubernetes context selects a cluster and credentials and can supply a default {{c1::namespace}}.
+In a Kubernetes Role for Deployments, the API group is {{c1::apps}}.
+In a rule for reading Deployments, get reads one named object and {{c1::list}} reads the collection.
+In a Kubernetes quota report, Used is current consumption and {{c1::Hard}} is the configured ceiling.
+A yes from kubectl auth can-i establishes {{c1::authorization for the specified action and scope}}. Admission checks still apply to an actual write.

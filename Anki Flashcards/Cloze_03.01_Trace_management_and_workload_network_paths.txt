@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:03.01_Trace_management_and_workload_network_paths
+On a vSphere Distributed Switch, a {{c1::distributed port group}} applies common network settings to attached VM interfaces.
+In a VVF Supervisor deployment, {{c1::vCenter Server}} manages the Foundation Load Balancer VMs.
+The client-facing side of the Foundation Load Balancer is its {{c1::frontend}}.
+On each statically addressed network, reserve {{c1::one}} interface IP address per FLB VM in addition to any published VIPs.
+A Kubernetes Service requests an external load balancer by setting its type to {{c1::LoadBalancer}}.

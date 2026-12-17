@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:04.01_Choose_and_deploy_a_Supervisor_Service
+A team needs one VM for a legacy tool. Which core Supervisor capability handles its request?	VM Service can provision the individual virtual machine in the team's vSphere Namespace.
+Why choose VKS for a cluster request even though the cluster's nodes are virtual machines?	The requested resource is a managed Kubernetes cluster. VKS acts on the cluster specification and manages its machines together.
+A team already publishes and retrieves its images from an approved registry. Does its new VKS cluster by itself require a Harbor installation?	No. Harbor supplies optional registry functionality. The existing registry can satisfy that requirement if it is accessible to the team and cluster.
+A service version was tested with the site's vCenter release. What additional version evidence matters before installing it on East?	Confirm support for East's actual Supervisor build. The Supervisor can be updated independently of vCenter.
+What should an administrator register when an optional Supervisor Service is entirely absent from vCenter?	Register the service with its first version using the service definition.
+Harbor is already registered, but the only version compatible with Ridge is missing. What should the catalog administrator add?	Add the compatible version's definition to the existing Harbor record.
+West runs Harbor R. East needs R, which is registered, activated and compatible with East. East has no installation. What is the next change after permissions have been verified?	Install R on East using East's configuration values. The existing registration can serve both sites.
+Why keep the service definition and the site's data values separate when preparing a registry installation?	The definition identifies what software to apply. The values customize that installation, for example by supplying its hostname.
+An operator can install services on North. Why might that operator still need a colleague before installing an unregistered service version?	Registering the missing version requires separate vCenter service-management authority.
+The registry on East has a desired version, an empty current version and configuration in progress. What should the administrator do?	Monitor the installation on East and inspect its messages if progress stalls. The requested version alone does not establish successful installation.
+East reports the requested registry version and successful configuration. How can the team check that its intended image is usable?	From the intended client network, verify that East's registry name reaches the right address and retrieve the image with authorized access.
+A sign-in under East's registry name succeeds, but the name resolves to West's address. Which change should precede a repeat test?	Correct East's registry DNS record and verify the resolved address. The successful sign-in tested West.
+A developer has a cluster manifest and the administrator confirms VKS is healthy. Where should the developer submit the cluster request?	Submit the Cluster object to the Supervisor API in the team's authorized vSphere Namespace.
+A VKS workload cluster has finished provisioning. Which API should receive the web application's two-replica Deployment?	Submit it to the workload cluster API in the application's namespace.
+What evidence would distinguish a provisioned team cluster from an administrator's report that VKS is installed?	Inspect the team's Cluster object and its status on the Supervisor, then confirm access to the resulting workload cluster.

@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:02.03_Choose_a_Supervisor_topology_for_a_failure_domain
+In the vSphere 9.0 topology comparison, each vSphere zone maps to {{c1::one vSphere cluster}}.
+A vSphere zone that hosts part or all of the Supervisor control plane is a {{c1::management zone}}. It can also host workloads.
+In vSphere 9.0, attaching an additional {{c1::workload zone}} expands eligible workload placement while Supervisor members stay in the management zones.
+For a three-member etcd group, the minimum number that must agree to commit a change is {{c1::two}}.
+In Kubernetes, the {{c1::Ready}} Pod condition indicates whether a Pod can serve requests. The external client path still needs testing.

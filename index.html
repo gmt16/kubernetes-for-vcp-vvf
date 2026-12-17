@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Course index</title>
+<style>
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#172033;--muted:#536078;--line:#dce3ee;--blue:#0759a8;--bluebg:#eaf3ff;--green:#176b48;--greenbg:#eaf7f0;--amber:#875600;--amberbg:#fff5dc;--code:#111827;--navy:#092f58;--header-text:#e6f1ff;--header-border:#ffffff55;--secondary:#33415c;--warning-border:#c18416;--incorrect:#a33b28;--button-hover:#064782;--option-hover:#f2f6fb;--focus:#f0b429;--table-head:#f0f4fa;--inline-code:#eef2f7;--code-text:#e5edf8;--diagram:#fbfcff;--tag-bg:#edf2f8;--tag-text:#34435c;--shadow:0 8px 28px rgba(22,40,70,.07)}
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,sans-serif }
+main { max-width:960px; margin:clamp(16px,5vw,64px) auto; padding:0 16px }
+section { background:var(--paper); border:1px solid var(--line); border-radius:14px; margin-bottom:22px; box-shadow:var(--shadow); overflow:hidden }
+#course > summary { background:linear-gradient(125deg,var(--navy),var(--blue)); color:var(--paper); padding:24px }
+summary { cursor:pointer; padding:14px 18px; font-weight:650; overflow-wrap:anywhere }
+h1,h2 { line-height:1.25 }
+summary h1 { display:inline; font-size:clamp(1.4rem,3vw,2rem) }
+h2 { margin:0; font-size:1.3rem }
+.count { display:inline-block; padding:2px 10px; border-radius:14px; background:var(--bluebg); color:var(--navy); margin-left:10px; font-size:.83rem; white-space:nowrap; font-variant-numeric:tabular-nums }
+.module,.toolbar { border-top:1px solid var(--line) }
+ul { list-style:none; margin:0; padding:0 20px 10px }
+li { padding:9px 0; overflow-wrap:anywhere }
+li + li { border-top:1px solid var(--line) }
+a { color:var(--blue) }
+.mark { color:var(--green); background:var(--greenbg); border-radius:4px; margin-right:.35em; padding:0 .2em; font-variant-emoji:text }
+button,.file { font:inherit; font-size:.9rem; font-weight:600; background:var(--paper); color:var(--blue); border:1px solid var(--line); border-radius:7px; padding:7px 12px; cursor:pointer }
+button:hover,.file:hover { background:var(--bluebg) }
+:focus-visible,.file:focus-within { outline:3px solid var(--focus); outline-offset:2px }
+.toolbar,.section-head,footer { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 18px }
+.section-head { justify-content:space-between }
+.exam { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+.exam a:first-of-type { flex:1 1 240px }
+.score,#status { color:var(--muted) }
+.file { position:relative }
+.file input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer }
+#status,#storage { margin:0 18px 8px }
+#storage { color:var(--amber) }
+</style>
+</head>
+<body>
+<main>
+<noscript>Enable JavaScript to use the course index.</noscript>
+<section><details id="course" open><summary><h1 id="course-title"></h1><span class="count" id="total"></span></summary><div id="modules"></div></details>
+<div class="toolbar"><button id="reset-course">Reset Course Progress</button></div></section>
+<section id="exam-section" hidden><div class="section-head"><h2>Exams</h2><button id="reset-exams">Reset All Exams</button></div><ul id="exams"></ul></section>
+<footer><button id="backup">Export progress</button><label class="file">Import progress or exam result<input id="import" type="file" accept=".json,application/json"></label></footer>
+<p role="status" id="status"></p><p role="alert" id="storage"></p>
+</main>
+<script id="index-catalog" type="application/json">{"version":1,"id":"f477c5fd-d83c-4255-81c8-aeef811c319d","title":"Kubernetes for the VCP-VVF Administrator","modules":[{"title":"01 - Kubernetes from the First Container","lessons":[{"id":"2b8d76bd-8bb5-495f-bedb-f21d4c7f76cf","key":"01.01","title":"01.01 - Place a container inside a Kubernetes workload","file":"01 - Kubernetes from the First Container/01.01 - Place a container inside a Kubernetes workload.html","hash":"2edee08d76bf327aa7cbae6f0e38c9698cfd837b6a502754abd5c8ee6420be72"},{"id":"e5fc1779-c960-4156-b13b-8199016685bf","key":"01.02","title":"01.02 - Predict how a cluster replaces a lost Pod","file":"01 - Kubernetes from the First Container/01.02 - Predict how a cluster replaces a lost Pod.html","hash":"0e91fc79acabe3e46c4868d491b0235a460141b608ee939e28c38ab4a998067b"},{"id":"faae7833-8b45-4e85-9517-01cd2dfcf7b4","key":"01.03","title":"01.03 - Trace a web request to the right Pods","file":"01 - Kubernetes from the First Container/01.03 - Trace a web request to the right Pods.html","hash":"1491bf7870b09ef32ec84d82b77d1be4dcd23b556a9f2635dcdb4b19dc16c588"}],"id":"407230f2-4ac3-4e77-9fdb-a66e4b203ae5"},{"title":"02 - Supervisor Architecture and Security","lessons":[{"id":"42e112a8-bc80-4031-8ff3-f15ce0a9b14d","key":"02.01","title":"02.01 - Locate the two Kubernetes control planes in VVF","file":"02 - Supervisor Architecture and Security/02.01 - Locate the two Kubernetes control planes in VVF.html","hash":"9e6ff4eee49ffbaff56eebe685fa637ff35b2e493bb09f18ae60a6fea9e0b5a3"},{"id":"73ad4f50-7b71-4dc0-9695-169578fa1539","key":"02.02","title":"02.02 - Determine who can act in each namespace","file":"02 - Supervisor Architecture and Security/02.02 - Determine who can act in each namespace.html","hash":"8354643e96989c87f2c822e2471586c9f0311ecf8daecf8853b7c40330398d7e"},{"id":"6a6ad74e-3978-4e2a-a756-4bbade18ae1b","key":"02.03","title":"02.03 - Choose a Supervisor topology for a failure domain","file":"02 - Supervisor Architecture and Security/02.03 - Choose a Supervisor topology for a failure domain.html","hash":"088fa67bf235cbf780fde20724597383ec36bffd00b2453d668b5c83b437a5d8"}],"id":"68680ca1-b767-4c16-a940-11d14b8a6cc9"},{"title":"03 - Configure Supervisor on a vSphere Cluster","lessons":[{"id":"7c4ebc39-6fd0-4637-934d-dbc696ab9a98","key":"03.01","title":"03.01 - Trace management and workload network paths","file":"03 - Configure Supervisor on a vSphere Cluster/03.01 - Trace management and workload network paths.html","hash":"719345cabec871146ee9c2353d851bc1dcff7198b9fe0bf7a07c1415742db607"},{"id":"e9458dd0-c248-47f5-a4f7-87b16f255bdc","key":"03.02","title":"03.02 - Match a storage request to a vSphere policy","file":"03 - Configure Supervisor on a vSphere Cluster/03.02 - Match a storage request to a vSphere policy.html","hash":"57881d84853ad0acd776d76bc2066c96762cd488ae68ad8b044d3c9aaaa8f455"},{"id":"10fbaf4f-ed6b-497d-986d-fd26d92ed497","key":"03.03","title":"03.03 - Select and verify the Supervisor activation settings","file":"03 - Configure Supervisor on a vSphere Cluster/03.03 - Select and verify the Supervisor activation settings.html","hash":"5596c3c8c1074afca837d7ca6883bf88f6ec11aa3415ae62656d2c2775cea702"}],"id":"b0a9b60a-0a8e-448b-bb87-542995278a01"},{"title":"04 - Supervisor Services and VKS Operations","lessons":[{"id":"46d68f73-d168-4b85-947b-5480e9cffd81","key":"04.01","title":"04.01 - Choose and deploy a Supervisor Service","file":"04 - Supervisor Services and VKS Operations/04.01 - Choose and deploy a Supervisor Service.html","hash":"dad3a22cbc073acaceba40876a91633e6a2db19b0e2f434ea6a62855e9a69466"},{"id":"e81b6f7d-fffe-4c39-84f2-fd40c8eac0fd","key":"04.02","title":"04.02 - Interpret a request for a VKS workload cluster","file":"04 - Supervisor Services and VKS Operations/04.02 - Interpret a request for a VKS workload cluster.html","hash":"1fcc37f9cf99146df1021e5435e00b0eea296952118c3e3f5d02c48d0aedd9ea"},{"id":"24284e84-b170-433c-9fa1-2613185d5f51","key":"04.03","title":"04.03 - Choose and verify a VKS administration action","file":"04 - Supervisor Services and VKS Operations/04.03 - Choose and verify a VKS administration action.html","hash":"4a18c64e3afe5398082aaddb768d0c3d45856126f3992ad82ab979d76c6f4597"}],"id":"5bb07178-ae63-422f-a09a-a54aec53a8d8"}],"exams":[{"id":"616daf68-012b-491b-a01f-25b43a0b40f1","key":"exam-001","title":"Kubernetes for the VCP-VVF Administrator · 1","sourceTitle":"Kubernetes for the VCP-VVF Administrator · 1","files":["Exams/exam-001.html"]},{"id":"1a67b308-9ff9-446c-bd17-c4500b085e0f","key":"exam-002","title":"Kubernetes for the VCP-VVF Administrator · 2","sourceTitle":"Kubernetes for the VCP-VVF Administrator · 2","files":["Exams/exam-002.html"]},{"id":"5359db6a-ee4b-4c9d-867a-23471f2e05a5","key":"exam-003","title":"Kubernetes for the VCP-VVF Administrator · 3","sourceTitle":"Kubernetes for the VCP-VVF Administrator · 3","files":["Exams/exam-003.html"]}]}</script>
+<script>(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const catalog = JSON.parse(byId('index-catalog').textContent);
+  const lessons = catalog.modules.flatMap(m => m.lessons);
+  const revising = (catalog.revising ?? []).flatMap(m => m.lessons);
+  const known = new Set([...lessons, ...revising, ...catalog.exams].map(item => item.id));
+  const examIds = new Set(catalog.exams.map(e => e.id));
+  const prefix = 'learning-index/v1/' + catalog.id + '/';
+  const resultType = 'learning-index/result-v1', backupType = 'learning-index/backup-v1';
+  const state = new Map(), sessions = new Map(), ui = new Map();
+  let persistent = true;
+  function storageFailed() {
+    persistent = false;
+    byId('storage').textContent = 'Browser storage is unavailable. Export progress before closing and import it next time.';
+  }
+  function validReceipt(r) {
+    return r?.type === resultType && r.course === catalog.id && examIds.has(r.exam)
+      && /^[0-9a-f]{32}$/.test(r.attempt) && Number.isSafeInteger(r.finished) && r.finished > 0
+      && Number.isFinite(r.score) && r.score >= 0 && r.score <= 100;
+  }
+  function valid(id, value) {
+    if (!known.has(id)) return false;
+    if (!examIds.has(id)) return value === true;
+    return validReceipt(value) && value.exam === id || value?.reset > 0 && Number.isSafeInteger(value.reset);
+  }
+  function read(id) {
+    if (persistent) {
+      try {
+        const raw = localStorage.getItem(prefix + id);
+        const value = raw === null ? null : JSON.parse(raw);
+        if (valid(id,value)) state.set(id,value); else state.delete(id);
+      } catch { storageFailed(); }
+    }
+    return state.get(id);
+  }
+  function write(id, value) {
+    if (value == null) state.delete(id); else state.set(id,value);
+    if (!persistent) return;
+    try {
+      if (value == null) localStorage.removeItem(prefix + id);
+      else localStorage.setItem(prefix + id, JSON.stringify(value));
+    } catch { storageFailed(); }
+  }
+  try {
+    const probe = prefix + 'probe';
+    localStorage.setItem(probe,'1');
+    localStorage.removeItem(probe);
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith(prefix) && !known.has(key.slice(prefix.length))) localStorage.removeItem(key);
+    }
+  } catch { storageFailed(); }
+
+  function el(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function icon(parent) {
+    const mark = el('span','✔','mark');
+    mark.setAttribute('aria-label','Completed');
+    mark.hidden = true;
+    parent.prepend(mark);
+    return mark;
+  }
+  function link(title, file) {
+    const a = el('a',title);
+    a.href = './' + file.split('/').map(encodeURIComponent).join('/');
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  }
+  function note(message) { byId('status').textContent = message; }
+  document.title = catalog.title;
+  byId('course-title').textContent = catalog.title;
+  const courseMark = icon(byId('course-title'));
+  for (const m of catalog.modules) {
+    const details = el('details',undefined,'module'), summary = el('summary',m.title);
+    const count = el('span','','count'), list = el('ul');
+    ui.set(m.id,{mark:icon(summary), count});
+    summary.append(count);
+    for (const lesson of m.lessons) {
+      const a = link(lesson.title,lesson.file), li = el('li');
+      const complete = () => { write(lesson.id,true); refresh(); };
+      a.addEventListener('click',complete);
+      a.addEventListener('auxclick',e => { if (e.button === 1) complete(); });
+      ui.set(lesson.id,{mark:icon(a)});
+      li.append(a); list.append(li);
+    }
+    details.append(summary,list); byId('modules').append(details);
+  }
+  byId('exam-section').hidden = catalog.exams.length === 0;
+  for (const exam of catalog.exams) {
+    const li = el('li',undefined,'exam');
+    exam.files.forEach((file,index) => {
+      const a = link(index ? file.split('/').pop() : exam.title,file);
+      a.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const channel = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8,'0')).join('');
+        const tab = window.open(a.href + '#index=' + channel,'_blank');
+        if (tab) { event.preventDefault(); sessions.set(channel,{tab,id:exam.id}); }
+      });
+      li.append(a);
+    });
+    const score = el('span','','score'), reset = el('button','Reset Individual Exam');
+    reset.setAttribute('aria-label','Reset Individual Exam — ' + exam.title);
+    reset.onclick = () => {
+      if (confirm('Reset the saved result for ' + exam.title + '?')) { write(exam.id,{reset:Date.now()}); refresh(); }
+    };
+    ui.set(exam.id,{mark:icon(li.firstChild),score});
+    li.append(score,reset); byId('exams').append(li);
+  }
+  function progress(mark,label,done,total) {
+    mark.hidden = total === 0 || done !== total;
+    const percent = total ? Math.round(100 * done / total) : 0;
+    label.textContent = done + '/' + total + ' · ' + percent + '%';
+  }
+  function refresh() {
+    for (const l of revising) read(l.id);
+    let totalDone = 0;
+    for (const m of catalog.modules) {
+      let done = 0;
+      for (const l of m.lessons) {
+        const complete = read(l.id) === true;
+        ui.get(l.id).mark.hidden = !complete;
+        if (complete) done++;
+      }
+      const {mark,count} = ui.get(m.id);
+      progress(mark,count,done,m.lessons.length);
+      totalDone += done;
+    }
+    progress(courseMark,byId('total'),totalDone,lessons.length);
+    for (const e of catalog.exams) {
+      const value = read(e.id), {mark,score} = ui.get(e.id);
+      mark.hidden = !validReceipt(value);
+      score.textContent = mark.hidden ? 'No completed attempt' : 'Last score · ' + value.score.toLocaleString(undefined,{maximumFractionDigits:2}) + '%';
+    }
+  }
+  byId('reset-course').onclick = () => {
+    if (confirm('Reset all lesson completions in this course?')) { [...lessons, ...revising].forEach(l => write(l.id,null)); refresh(); }
+  };
+  byId('reset-exams').onclick = () => {
+    if (confirm('Reset all exam scores and completions?')) { const reset = Date.now(); catalog.exams.forEach(e => write(e.id,{reset})); refresh(); }
+  };
+  function record(r) {
+    if (!validReceipt(r)) throw Error('This result does not match an exam in this course.');
+    const previous = read(r.exam);
+    if (previous?.attempt === r.attempt) return true;
+    if (previous?.reset >= r.finished || previous?.finished > r.finished) return false;
+    write(r.exam,r);
+    refresh();
+    return true;
+  }
+  addEventListener('message', event => {
+    const {channel,receipt} = event.data ?? {};
+    const session = sessions.get(channel);
+    if (!session || event.source !== session.tab || receipt?.exam !== session.id || !validReceipt(receipt)) return;
+    if (record(receipt)) session.tab.postMessage({type:'learning-index/ack',channel,attempt:receipt.attempt},'*');
+    sessions.delete(channel);
+  });
+  byId('backup').onclick = () => {
+    refresh();
+    const backup = {type:backupType, course:catalog.id, items:Object.fromEntries(state)};
+    const url = URL.createObjectURL(new Blob([JSON.stringify(backup)],{type:'application/json'}));
+    const a = el('a'); a.href = url; a.download = 'course-progress-' + catalog.id + '.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url),30000);
+  };
+  byId('import').onchange = async event => {
+    const input = event.target, file = input.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (data.type === resultType) {
+        note(record(data) ? 'Exam result recorded.' : 'A later attempt or reset already exists.');
+      } else {
+        if (data.type !== backupType || data.course !== catalog.id || !data.items || typeof data.items !== 'object' || Array.isArray(data.items))
+          throw Error('Choose a progress backup for this course or an exported exam result.');
+        const entries = Object.entries(data.items).filter(([id]) => known.has(id));
+        if (!entries.every(([id,v]) => valid(id,v))) throw Error('Invalid progress record in backup.');
+        if (confirm('Replace this course’s current progress with the saved backup?')) {
+          for (const id of known) write(id,data.items[id] ?? null);
+          refresh(); note('Progress restored.');
+        }
+      }
+    } catch (error) { note(error.message); }
+    finally { input.value = ''; }
+  };
+  addEventListener('storage',e => { if (!e.key || e.key.startsWith(prefix)) refresh(); });
+  addEventListener('pageshow',refresh);
+  refresh();
+})();
+</script>
+</body></html>

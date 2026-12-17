@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:04.02_Interpret_a_request_for_a_VKS_workload_cluster
+In a VKS Cluster manifest, {{c1::apiVersion}} identifies the API schema used to interpret the object.
+In a VKS 3.4 worker pool entry, class: node-pool selects a {{c1::worker template within the referenced ClusterClass}}.
+On the Supervisor, an individual {{c1::Machine object}} tracks one intended workload-cluster node through provisioning.
+The node agent that registers a newly booted worker with its workload cluster is the {{c1::kubelet}}.
+After the Supervisor reports full machine counts, inspect the expected nodes through the workload API and look for the node status {{c1::Ready}}.

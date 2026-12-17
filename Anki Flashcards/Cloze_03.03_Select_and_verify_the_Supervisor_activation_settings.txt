@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:03.03_Select_and_verify_the_Supervisor_activation_settings
+In a VVF 9.0 Supervisor activation using static management addressing and three control plane VMs, reserve {{c1::five consecutive free addresses}} for Supervisor management.
+In a two-arm FLB design, forwarded traffic reaches the Supervisor backends through the {{c1::transit network}}.
+In the FLB design, the workstation-to-VIP and FLB-to-Supervisor API connections both use {{c1::TCP port 6443}}.
+In the VDS and FLB activation wizard, select the approved Supervisor control plane size in {{c1::Advanced Settings}}.
+For a static FLB interface in vSphere 9.0, the gateway must be on {{c1::the same subnet as the interface address}}.

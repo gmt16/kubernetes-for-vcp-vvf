@@ -1,0 +1,9 @@
+#separator:Tab
+#html:false
+#notetype:Cloze
+#deck:01.03_Trace_a_web_request_to_the_right_Pods
+For a normal ClusterIP Service, cluster DNS resolves the Service name to {{c1::the Service’s virtual IP address}}.
+Kubernetes records changing backend addresses and their conditions in {{c1::EndpointSlice}} objects.
+A new connection to a Service with two eligible web Pods is forwarded to {{c1::one eligible Pod}}.
+For a selector-based Service, a {{c1::controller}} updates EndpointSlice records as matching Pods change.
+For a LoadBalancer Service, the provisioned address or hostname is reported under {{c1::status.loadBalancer.ingress}}.

@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:03.01_Trace_management_and_workload_network_paths
+A worker VM has an IP address from the right subnet but is attached to the wrong distributed port group. What setting should the administrator inspect?	Inspect the VM’s network interface attachment. Its port group must connect it to the intended workload network.
+Which Supervisor connection should an administrator inspect when the control plane loses contact with vCenter?	Inspect the management network connection between the Supervisor and vCenter.
+What destination receives a developer’s request to create a VKS cluster behind the Foundation Load Balancer?	The developer contacts the Supervisor API VIP on TCP 6443. The FLB connects to a Supervisor control plane VM over the workload network on TCP 6443.
+After VKS creates the team’s cluster, which API should receive the Deployment for its two web replicas?	The workload cluster’s Kubernetes API receives the application Deployment.
+The intended Supervisor API returns a permission denial for cluster creation. What can the developer infer about that network path?	The request reached the intended API server and its reply reached the developer. Check the permission for the requested action in the vSphere Namespace.
+The API responds and the web VIP resolves correctly. Why might the published site still be unavailable?	The web VIP needs a working listener and a separate FLB connection to a worker’s node port. The Service also needs a ready matching destination.
+A Service publishes port 80, allocates node port 31400 and targets port 8080. Which ports receive the successive web connections in the FLB design?	The reader contacts the web VIP on 80. The FLB connects to a worker on 31400, and the Service forwards traffic to a ready matching Pod on 8080.
+A replacement web Pod is ready but has a label that no longer matches its Service selector. What happens to requests through that Service?	The replacement is excluded. Other ready matching Pods can continue to serve through the same VIP.
+The FLB accepts a web request, the firewall denies its connection to the worker’s node port, and the Pods serve internally. Where should the administrator correct the network rule?	Correct the rule for the FLB source and workload worker destinations on the configured node port range.
+A branch office reports a timeout while the main office can open the site. What would verify recovery for the affected users?	Request the published web name from the affected branch and confirm that its users receive the intended page.
+A frontend subnet has existing machines at .60 through .79. A proposed VIP pool starts at .79 and ends at .95. Which address makes this pool unsuitable?	Both reservations include .79. Reserve a block that excludes every address owned by another consumer.
+A Supervisor precheck reports that a range overlaps itself, but the current inventory shows no duplicate. What underlying condition can explain that discrepancy?	Stale network state from a previous deployment can leave an earlier reservation visible to validation.
+A remote client resolves the correct VIP but has no route to its subnet. At what point does the request stop?	The request fails before reaching the FLB frontend. Check routing from the client’s network to the VIP subnet.
+The FLB sees a branch office’s TCP connection attempt, but has no route back to that branch. Why does the connection fail?	The first message reached the FLB, but the reply cannot reach the client. TCP needs traffic in both directions to establish the connection.
+For a static FLB frontend interface at 10.18.30.20/24, which gateway fits the subnet, 10.18.20.1 or 10.18.30.1?	Use 10.18.30.1. The first three numbers must match the interface address on this /24.

@@ -1,0 +1,19 @@
+#separator:Tab
+#html:false
+#notetype:Basic
+#deck:02.01_Locate_the_two_Kubernetes_control_planes_in_VVF
+On a VVF infrastructure sketch, what belongs inside a vSphere cluster boundary at the hardware level?	The ESX hosts grouped together to supply computing resources to virtual machines.
+Which VMs should you draw for a VKS workload cluster in addition to the Supervisor control plane VMs?	Draw the workload cluster’s own control plane VMs and its worker VMs. Both groups run on ESX hosts.
+What runs a web Pod assigned to a VKS workload cluster, starting at the physical server?	An ESX host runs a worker VM belonging to the workload cluster. The worker runs the containers in the assigned Pod.
+Why can two VKS workload clusters sharing the same ESX hosts have different Deployments?	Each workload cluster has its own Kubernetes control plane and stores its own application objects.
+A VVF team has an assigned vSphere Namespace and needs an independent Kubernetes environment. Where does it submit which object?	It submits a Cluster API Cluster object to the Supervisor API in its assigned vSphere Namespace.
+How does a Cluster object accepted by the Supervisor lead to usable machines?	VKS and the infrastructure controllers reconcile the request and coordinate with vSphere to provision the workload cluster’s control plane and worker VMs.
+A new Cluster object is visible on the Supervisor. What evidence would confirm that the team can use the resulting workload cluster?	Check provisioning on the Supervisor, then use the team’s context to read a resource the team is authorized to view through the workload cluster’s API.
+A team wants two web Pods inside an existing VKS workload cluster. What request should it send?	Submit a Deployment requesting two replicas to the workload cluster’s Kubernetes API in the application namespace.
+A new Deployment requests two replicas on a VKS workload cluster. How many separate worker VMs must those two Pods occupy?	They can share one suitable worker or land on different workers. The replica count specifies Pods and does not determine their placement.
+vCenter shows powered-on node VMs for a workload cluster. Where would you verify the number of available web replicas?	Read the web Deployment status through that workload cluster’s API in the application namespace.
+A web Deployment reports two desired and one available. What does that establish about the application?	Only one replica currently meets the Deployment’s availability requirement. The counts alone do not establish the cause.
+The shop namespace exists in both a test and a production VKS cluster. Why is a test report for shop insufficient for a production handoff?	Each namespace is scoped to its own cluster. Read the intended Deployment in shop through the production cluster’s API.
+The workload cluster is correct, but a listing of the default namespace is empty. The application belongs to shop. What lookup should you change?	Keep the same cluster and look up the application Deployment in the shop namespace.
+What does selecting a different default namespace in a Kubernetes context change when the target cluster stays fixed?	It changes the default scope for namespaced requests sent to the same API server.
+A VKS team needs a third web replica. The existing workload cluster has spare worker capacity and the Pod template will stay the same. Which object should the team change, and where?	Set the existing web Deployment to three replicas through the workload cluster’s API in the application namespace. Its active ReplicaSet scales up and a third Pod can run on the existing workers.
