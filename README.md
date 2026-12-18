@@ -50,4 +50,4 @@ Progress is stored in your browser. Use **Export progress** before moving the co
 
 ## License
 
-[MIT License](./LICENSE.md) © 2026 Gustavo Trindade
+[MIT License](./LICENSE.md)
